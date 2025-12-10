@@ -11,7 +11,7 @@ This repository documents my transition from basic scripting to professional fra
 
 ## 🚀 Key Features
 
-* **Page Object Model (POM):** Separation of test logic (tests) from the UI details (pages).
+* **Page Object Model (POM):** Separation of test logic from the UI details using dedicated classes.
 * **Pytest Framework:** Utilizes robust fixtures (`conftest.py`) for setup/teardown and advanced assertions.
 * **Object-Oriented Design:** Uses classes and methods to represent web pages, making the code reusable and clean.
 * **Explicit Waits:** Replaced hardcoded sleeps with `WebDriverWait` for stable and fast execution.
@@ -26,11 +26,12 @@ This repository documents my transition from basic scripting to professional fra
 
 ## 📂 Project Structure
 
-The project follows a standard POM structure:
+The project implements the Page Object Model pattern:
 
-* `pages/` - Contains Page Classes (e.g., `LoginPage`, `InventoryPage`) with locators and interaction methods.
-* `tests/` - Contains the actual test scripts using Pytest.
-* `conftest.py` - Manages browser fixtures and configuration.
+* `classes.py` - Contains Page Classes (e.g., `LoginPage`, `InventoryPage`) that encapsulate locators and page interactions.
+* `test_E2E.py` - Contains the End-to-End test scenarios executed by Pytest.
+* `conftest.py` - Manages browser fixtures (setup/teardown) and configuration.
+* `config.py` - Stores configuration variables (URLs, credentials).
 
 ## 📋 Scenarios Covered
 
@@ -40,5 +41,12 @@ The project follows a standard POM structure:
 * Completing the checkout process.
 * Verifying the "Thank You" order confirmation.
 
----
-*Created as part of my learning path to master Test Automation.*
+## ⚙️ How to Run
+
+You need to have `pytest`, `selenium`, and `webdriver-manager` installed.
+
+To run the tests, simply execute:
+
+```bash
+pytest
+
